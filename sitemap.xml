@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://mattkrall.com/writing</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -43,6 +43,11 @@
   <url>
     <loc>https://mattkrall.com/articles/delegate-decisions-under-pressure.html</loc>
     <lastmod>2026-11-23</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://mattkrall.com/articles/what-to-do-when-your-team-is-at-capacity.html</loc>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
