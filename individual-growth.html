@@ -322,6 +322,7 @@
           <h3 tabindex="-1" id="interest-form-title">Get the next cohort dates first.</h3>
           <p class="ig-form__intro">We'll email you the start date, session times and how to enroll. No obligation.</p>
           <div id="fillout-slot" style="width:100%;min-height:420px;"></div>
+          <p class="ig-form__privacy">Form not showing? <a href="https://forms.fillout.com/t/q8LzgHJV6gus" id="fillout-fallback" target="_blank" rel="noopener">Open the form here</a>.</p>
           <p class="ig-form__privacy">We will only use your details to send you information about Self-Leadership in Practice. You can unsubscribe at any time. <a href="https://app.termly.io/policy-viewer/policy.html?policyUUID=d963f78d-3d81-4199-aee8-1784fa3f8c9d" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
           <div class="ig-form__close"><button type="button" class="ig-link" id="interest-close">Cancel / close</button></div>
         </div>
@@ -401,6 +402,8 @@
         track('invitation_cta_click', { choice: 'early_interest' });
       }
       cta.addEventListener('click', openForm);
+      var fb = document.getElementById('fillout-fallback');
+      if (fb) fb.href = 'https://forms.fillout.com/t/' + FILLOUT_ID + '?' + new URLSearchParams(location.search).toString();
       document.querySelectorAll('[data-join]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); openForm(); }); });
       var reflHero = document.getElementById('reflection-hero');
       if (carry.toString()) reflHero.href = '/discover?' + carry.toString();
@@ -414,7 +417,6 @@
         var d = e.data || {}; var t = (typeof d === 'string' ? d : (d.type || d.event || '')).toString().toLowerCase();
         if (t.indexOf('submit') > -1 && !window.__igSubmitted) { window.__igSubmitted = true; track('interest_submit_success', { form: 'individual-growth-early-interest' }); }
       });
-      if (location.hash === '#join') { location.replace('/founding-cohort' + location.search + '#reserve'); return; }
 
       // Nav (same behaviour as the rest of the site)
       var burger = document.getElementById('burger'), drawer = document.getElementById('nav-drawer'), nav = document.querySelector('.nav');
