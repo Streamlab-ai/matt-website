@@ -366,6 +366,13 @@
 
       // Keep campaign attribution when moving to /discover
       var keep = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'ref'];
+      // Tag sign-ups from this page so Pipedrive shows which offer they came for (founding page uses 'founding-cohort')
+      var q0 = new URLSearchParams(location.search);
+      if (!q0.get('utm_campaign')) {
+        q0.set('utm_campaign', 'next-cohort');
+        if (!q0.get('utm_source')) q0.set('utm_source', 'individual-growth-page');
+        try { history.replaceState(null, '', location.pathname + '?' + q0.toString() + location.hash); } catch (e) {}
+      }
       var qs = new URLSearchParams(location.search), carry = new URLSearchParams();
       keep.forEach(function (k) { if (qs.get(k)) carry.set(k, qs.get(k)); });
       var reflection = document.getElementById('reflection-cta');
