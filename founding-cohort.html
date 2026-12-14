@@ -299,6 +299,7 @@
         </ol>
         <div class="ig-form" id="reserve-form">
           <div id="fillout-slot" style="width:100%;min-height:420px;"></div>
+          <p class="ig-form__privacy">Form not showing? <a href="https://forms.fillout.com/t/q8LzgHJV6gus" id="fillout-fallback" target="_blank" rel="noopener">Open the form here</a>.</p>
           <p class="ig-form__privacy">We'll only use your details to contact you about the founding cohort. You can unsubscribe at any time. <a href="https://app.termly.io/policy-viewer/policy.html?policyUUID=d963f78d-3d81-4199-aee8-1784fa3f8c9d" target="_blank" rel="noopener noreferrer">Privacy Policy</a></p>
         </div>
         <p class="ig-note">Not the right time? The next cohort opens at the standard $1,500. <a class="ig-link" href="/individual-growth">Learn about Self-Leadership in Practice</a>.</p>
@@ -363,11 +364,10 @@
         s.src = 'https://server.fillout.com/embed/v1/';
         document.body.appendChild(s);
       }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (entries, obs) {
-          if (entries.some(function (e) { return e.isIntersecting; })) { loadFillout(); obs.disconnect(); }
-        }, { rootMargin: '600px' }).observe(document.getElementById('reserve'));
-      } else { loadFillout(); }
+      // Load the form right away so it is ready wherever the visitor clicks
+      loadFillout();
+      var fb = document.getElementById('fillout-fallback');
+      if (fb) fb.href = 'https://forms.fillout.com/t/' + FILLOUT_ID + '?' + new URLSearchParams(location.search).toString();
       document.querySelectorAll('[data-reserve]').forEach(function (a) {
         a.addEventListener('click', function () { loadFillout(); track('invitation_cta_click', { choice: 'founding_reserve' }); });
       });
